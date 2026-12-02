@@ -52,7 +52,7 @@ Desempenho do melhor modelo (**CatBoost**: `depth=8`, `iterations=1000`, `learni
 **Principais conclusões**
 
 - Os dados socioeconômicos explicam cerca de **38% da variância** da nota média, e o erro cai 24% em relação ao baseline.
-- **Renda familiar (Q006)**, **escolaridade dos pais (Q001/Q002)** e **tipo de escola** aparecem como as variáveis de maior impacto no SHAP.
+- No SHAP, a **faixa etária** tem o maior impacto: candidatos mais velhos, em geral afastados da escola há mais tempo, recebem notas previstas menores. Em seguida vêm **renda familiar (Q006)**, **computador em casa (Q024)**, **tipo de escola** (federal e privada acima das demais), **escolaridade da mãe (Q002)** e a **língua estrangeira** escolhida (inglês acima de espanhol).
 - O modelo erra pouco na faixa de 400–600 pontos (~43 pontos) e muito nos extremos (200–400 e 800–1000), onde fatores individuais não capturados pelo questionário pesam mais.
 - A diferença pequena entre os *ensembles* e a regressão linear sugere que boa parte da relação entre os fatores socioeconômicos e a nota é aproximadamente monotônica.
 

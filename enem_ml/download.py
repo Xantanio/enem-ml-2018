@@ -18,8 +18,11 @@ def baixar(url: str = config.INEP_URL, destino: Path = config.RAW_DIR) -> Path:
     zip_path = destino / "microdados_enem_2018.zip"
     if not zip_path.exists():
         print(f"Baixando {url} (~600 MB, pode demorar)...")
-        with urllib.request.urlopen(url) as resp, open(zip_path, "wb") as f:
+        # Baixa para um arquivo temporário: se cair no meio, não fica um zip corrompido.
+        tmp_path = zip_path.with_suffix(".part")
+        with urllib.request.urlopen(url) as resp, open(tmp_path, "wb") as f:
             shutil.copyfileobj(resp, f, length=1024 * 1024)
+        tmp_path.rename(zip_path)
 
     print("Extraindo MICRODADOS_ENEM_2018.csv...")
     with zipfile.ZipFile(zip_path) as zf:
