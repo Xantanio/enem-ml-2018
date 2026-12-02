@@ -1,0 +1,21 @@
+# Dados (microdados do INEP têm ~3 GB; não vão para o repositório)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Artefatos gerados
+models/
+reports/metrics.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+catboost_info/
+
+# Sistema
+.DS_Store
+Thumbs.db
