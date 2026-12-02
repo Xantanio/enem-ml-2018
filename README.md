@@ -1,6 +1,6 @@
 # Predição da nota do ENEM 2018 a partir de dados socioeconômicos
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10_ou_superior-3776AB?logo=python&logoColor=white)
 ![Polars](https://img.shields.io/badge/Polars-lazy-CD792C)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00)
