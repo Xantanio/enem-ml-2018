@@ -56,6 +56,25 @@ Desempenho do melhor modelo (**CatBoost**: `depth=8`, `iterations=1000`, `learni
 - O modelo erra pouco na faixa de 400–600 pontos (~43 pontos) e muito nos extremos (200–400 e 800–1000), onde fatores individuais não capturados pelo questionário pesam mais.
 - A diferença pequena entre os *ensembles* e a regressão linear sugere que boa parte da relação entre os fatores socioeconômicos e a nota é aproximadamente monotônica.
 
+### Gráficos
+
+Os gráficos abaixo vêm da execução rápida (`python main.py train --quick`, 5% da base), cujas métricas ficaram praticamente iguais às do artigo (R² 0,379, MAE 58,0).
+
+**Impacto de cada variável na nota prevista (SHAP, CatBoost).** Cada ponto é um candidato. A cor indica o valor da variável (vermelho = alto) e a posição horizontal mostra quanto ela aumentou ou reduziu a nota prevista.
+
+<p align="center"><img src="reports/figures/shap_melhor_modelo.png" width="600" alt="Gráfico SHAP do CatBoost"></p>
+
+<table>
+  <tr>
+    <td><img src="reports/figures/erro_por_faixa_de_nota.png" alt="Erro médio por faixa de nota"></td>
+    <td><img src="reports/figures/acuracia_por_tolerancia.png" alt="Acurácia por tolerância de erro"></td>
+  </tr>
+  <tr>
+    <td align="center">O erro é menor na faixa de 400–600 pontos e dispara nos extremos.</td>
+    <td align="center">84% das previsões ficam a até 100 pontos da nota real.</td>
+  </tr>
+</table>
+
 ## Pipeline
 
 ```
